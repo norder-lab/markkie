@@ -5,6 +5,8 @@ use std::env;
 use comrak::{markdown_to_html, Options};
 use std::path::PathBuf;
 use std::ffi::OsStr;
+use std::fs::File;
+use std::io::{BufReader, BufRead};
 
 enum AppErr {
     FileIsNotExists,
@@ -16,20 +18,27 @@ fn main() {
     markdown_viewer_lib::run();
 }
 
-// 文字列パスからMarkdownパスを取得する
-fn get_md_file_path(path :&str) -> Result<PathBuf, AppErr> {
-    let md_file_path: PathBuf = PathBuf::from(path);
+// 文字列からMarkdownファイルを読み込む
+fn load_md_file(path_text :&str) -> Result<File, AppErr> {
+    let file_path: PathBuf = PathBuf::from(path_text);
 
-    if !md_file_path.is_file() { // ファイルが存在するか
+    if !file_path.is_file() { // ファイルが存在するか
         return Err(AppErr::FileIsNotExists);
-    } else if md_file_path.extension() != Some(OsStr::new("md")) { // markdownファイルかどうか
+    } else if file_path.extension() != Some(OsStr::new("md")) { // markdownファイルかどうか
         return Err(AppErr::FileIsNotMarkdown);
     }
 
-    Ok(md_file_path)
+    // fileを読み込む
+    let file: File = File::open(path_text).unwrap();
+
+    Ok(file)
 }
 
 // Markdownファイルから文字列を抽出する
+// fn read_md_text(file_path: PathBuf) -> Result<String, Box<dyn, Error>> {
+//     let file = File::open(filename).unwrap();
+//     let buf = BufReader::new(f);
+// }
 
 // Markdown文字列からHTML文字列に変換する
 
