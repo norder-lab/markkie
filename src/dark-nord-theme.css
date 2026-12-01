@@ -21,6 +21,9 @@ body {
 #toc-title-area #close-sidebar-button:active { background-color: var(--NORD2); }
 
 /* 目次エリア */
+#toc-area {
+    scrollbar-color: var(--NORD4) transparent;
+}
 #toc-area a {
 	color: var(--NORD6);
 	background-color: transparent;
@@ -60,6 +63,10 @@ body {
 
 /* ドキュメント */
 
+#doc-area {
+    scrollbar-color: var(--NORD4) transparent;
+}
+
 /* ヘッダー */
 #doc-content h1, h2, h3, h4, h5, h6 {
 	color: var(--NORD4);
@@ -85,10 +92,6 @@ body {
 /* テーブル */
 #doc-content table thead tr {
 	background-color: var(--NORD1);
-}
-
-#doc-content table tbody tr:nth-child(2n) {
-	background-color: var(--NORD0);
 }
 
 #doc-content table thead th {
@@ -158,6 +161,10 @@ body {
 
 #option-contents #is-front-cover {
 	accent-color: var(--NORD4);
+}
+
+#option-contents #option-items {
+    scrollbar-color: var(--NORD4) transparent;
 }
 
 /* オプションのタイトル */
