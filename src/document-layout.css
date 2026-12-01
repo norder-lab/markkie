@@ -106,13 +106,8 @@
 #doc-content .markdown-alert-title {
     padding: 0.3em 0;
     font-size: 1.1rem;
+    font-weight: BOLD;
 }
-
-#doc-content .markdown-alert-note .markdown-alert-title::before { content: "🗒️"; }
-#doc-content .markdown-alert-tip .markdown-alert-title::before { content: "💡"; }
-#doc-content .markdown-alert-important .markdown-alert-title::before { content: "💬"; }
-#doc-content .markdown-alert-warning .markdown-alert-title::before { content: "⚠️"; }
-#doc-content .markdown-alert-caution .markdown-alert-title::before { content: "⚠️"; }
 
 /* テーブル */
 #doc-content table {
@@ -141,14 +136,17 @@
 }
 
 /* リスト */
-#doc-content ul, ol {
+#doc-content ul,
+#doc-content ol {
     margin: 0;
     padding: 0;
-    padding-left: 1.2rem;
+    padding-left: 2rem;
     list-style-position: outside;
 }
 
-#doc-content > ul, #doc-content > ol {
+/* 直下のリスト */
+#doc-content > ul,
+#doc-content > ol {
     margin: 0 0 1.0rem 0;
 }
 
@@ -169,9 +167,11 @@
 
 /* MathJaxの大きさ調整 */
 #doc-content mjx-container {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
 }
-
+#doc-content mjx-container[display="true"] {
+    font-size: 1.8rem;
+}
 
 /* 下にスペースをつけるため */
 #doc-content::after {

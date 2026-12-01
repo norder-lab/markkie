@@ -27,7 +27,7 @@ body {
 #toc-title-area #close-sidebar-button:hover { background-color: var(--NORD5); }
 #toc-title-area #close-sidebar-button:active { background-color: var(--NORD4); }
 
-#toc-title-area #toc-title { color: var(--NORD10); }
+#toc-title-area #toc-title { color: var(--NORD8); }
 
 /* 目次エリア */
 #toc-area {
@@ -57,8 +57,8 @@ body {
     background-position: center;
     background-size: contain;
 }
-#mini-sidebar #open-sidebar-button:hover { background-color: var(--NORD5); }
-#mini-sidebar #open-sidebar-button:active { background-color: var(--NORD4); }
+#mini-sidebar #open-sidebar-button:hover { background-color: var(--NORD6); }
+#mini-sidebar #open-sidebar-button:active { background-color: var(--NORD5); }
 
 /* 設定ボタン */
 #mini-sidebar #option-open-button {
@@ -67,8 +67,8 @@ body {
     background-position: center;
     background-size: contain;
 }
-#mini-sidebar #option-open-button:hover { background-color: var(--NORD5); }
-#mini-sidebar #option-open-button:active { background-color: var(--NORD4); }
+#mini-sidebar #option-open-button:hover { background-color: var(--NORD6); }
+#mini-sidebar #option-open-button:active { background-color: var(--NORD5); }
 
 /* ドキュメント */
 
@@ -200,6 +200,10 @@ body {
 }
 #option-sidebar .option-side-item:hover { background-color: var(--NORD6); }
 #option-sidebar .option-side-item:active { background-color: var(--NORD5); }
+
+#option-contents #font-size {
+	border-color: var(--NORD0);
+}
 
 #option-contents #toc-level {
 	border-color: var(--NORD0);

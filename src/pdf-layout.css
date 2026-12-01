@@ -53,6 +53,17 @@
     #doc-content {
         max-width: 100% !important;
     }
+    /* Webリンクの直後にURLを表示 */
+    #doc-content a[href^="http"]::after {
+        content: " [" attr(href) "]" !important;
+        font-size: 85% !important;
+        color: #444444 !important;
+        word-break: break-all !important; /* 長いURLの折り返し事故を防止 */
+    }
+
+    #title-bar {
+        display: none !important;
+    }
 
     /* 4. 装飾・背景色・箇条書きの最適化
     - 見出し下線やコードブロック等の背景色・マーカー色を印刷用に調整 */
@@ -85,6 +96,13 @@
     }
     #doc-content .language-mermaid {
         background-color: transparent !important;
+    }
+
+    #doc-content pre,
+    #doc-content code {
+        white-space: pre-wrap !important;
+        word-break: break-all !important;
+        overflow-x: visible !important;
     }
 
     /* 画面表示時に用意していた末尾の空白（無駄な白紙ページの生成防止）を消去 */

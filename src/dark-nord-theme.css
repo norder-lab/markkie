@@ -27,11 +27,11 @@ body {
 #toc-title-area #close-sidebar-button:hover { background-color: var(--NORD3); }
 #toc-title-area #close-sidebar-button:active { background-color: var(--NORD2); }
 
-#toc-title-area #toc-title { color: var(--NORD4); }
+#toc-title-area #toc-title { color: var(--NORD8); }
 
 /* 目次エリア */
 #toc-area {
-    scrollbar-color: var(--NORD4) transparent;
+    scrollbar-color: var(--NORD3) transparent;
 }
 #toc-area a {
 	color: var(--NORD6);
@@ -73,7 +73,7 @@ body {
 /* ドキュメント */
 
 #doc-area {
-    scrollbar-color: var(--NORD4) transparent;
+    scrollbar-color: var(--NORD3) transparent;
 }
 
 /* ヘッダー */

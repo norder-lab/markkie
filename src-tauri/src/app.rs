@@ -76,6 +76,7 @@ impl App {
         options.extension.table = true;           // テーブル
         options.extension.autolink = true;        // URLの自動リンク化
         options.extension.tasklist = true;        // [ ] タスクリスト
+        options.extension.alerts = true;          // アラート機能を有効化
         options.extension.math_dollars = true;    // MathJaxを有効化
         options.extension.header_id_prefix = Some(String::from("")); // ヘッダーにidを付ける
         options.render.r#unsafe = true;           // 生のHTML出力を許可
