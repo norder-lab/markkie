@@ -1,0 +1,252 @@
+body::-webkit-scrollbar {
+	display: none;
+}
+
+/* ボディ*/
+body {
+	width: 100vw;
+	height: 100vh;
+	padding: 0;
+	margin: 0;
+}
+
+/* メイン */
+main {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+
+	display: flex;
+	flex-direction: row;
+}
+
+/* 開いた状態のサイドバー */
+#sidebar {
+	width: 400px;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+
+	display: flex;
+	flex-direction: column;
+}
+
+/* 目次タイトルエリア */
+#toc-title-area {
+	width: 100%;
+	padding: 0;
+	margin: 0;
+
+	display: flex;
+	flex-direction: row;
+}
+
+/* 目次タイトル */
+#toc-title-area #toc-title {
+	width: 100%;
+	padding: 0 0 0 5px;
+	margin: auto 0;
+
+	font-size: 1.5rem;
+	font-weight: BOLD;
+
+	letter-spacing: 0.3rem;
+}
+
+/* サイドバー閉じるボタン */
+#toc-title-area #close-sidebar-button {
+	width: 50px;
+	height: 50px;
+	aspect-ratio: 1;
+	padding: 0;
+	margin: auto 0;
+}
+
+/* 目次エリア */
+#toc-area {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+#toc-area .toc1, .toc2, .toc3, .toc4, .toc4, .toc5, .toc6 {
+	min-height: 1rem;
+	padding: 0;
+	margin: 6px;
+}
+
+#toc-area .toc1 {
+	padding-left: 0;
+}
+
+#toc-area .toc2 {
+	padding-left: 1rem;
+}
+
+#toc-area .toc3 {
+	padding-left: 2rem;
+}
+
+#toc-area .toc4 {
+	padding-left: 3rem;
+}
+
+#toc-area .toc5 {
+	padding-left: 4rem;
+}
+
+#toc-area .toc6 {
+	padding-left: 5rem;
+}
+
+/* 閉じた状態のサイドバー */
+#mini-sidebar {
+	width: 50px;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+/* サイドバー開くボタン */
+#mini-sidebar #open-sidebar-button {
+	width: 50px;
+	height: 50px;
+	aspect-ratio: 1;
+	padding: 0;
+	margin: 0;
+}
+
+/* 設定ボタン */
+#mini-sidebar #option-open-button {
+	width: 50px;
+	height: 50px;
+	aspect-ratio: 1;
+	padding: 0;
+	margin: 0;
+}
+
+/* ドキュメント */
+#doc-area {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+
+	overflow-x: hidden;
+	overflow-y: scroll;
+}
+
+#doc-content {
+	width: 800px;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+}
+
+/* オプション */
+#option-area {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+
+	position: absolute;	
+	top: 0;
+	left: 0;
+
+	background-color: rgb(0 0 0 / 30%);
+}
+
+#option-window {
+	width: 70%;
+	height: 70%;
+	padding: 20px;
+	margin: auto;
+
+	display: flex;
+	flex-direction: row;
+
+	border-radius: 10px;
+}
+
+#option-sidebar {
+	width: 25%;
+	height: 100%;
+	padding: 5px;
+	margin: 0;
+	
+	display: flex;
+	flex-direction: column;
+}
+
+#option-sidebar .option-side-item {
+	width: 100%;
+	height: 30px;
+	padding: 0;
+	margin: 5px 0;
+}
+
+#option-contents {
+	width: 75%;
+	height: 100%;
+	padding: 0;
+	margin: 0;
+
+	display: flex;
+	flex-direction: column;
+}
+
+#option-contents #option-items {
+	width: 100%;
+	height: 100%;
+	padding: 5px;
+	margin: 0;
+
+	display: flex;
+	flex-direction: column;
+
+	overflow-x: hidden;
+	overflow-y: scroll;
+}
+
+#option-items .option-item {
+	width: 100%;
+	height: 50px;
+	padding: 10px;
+	margin: 5px 0;
+
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+#option-contents #option-button-area {
+	width: 100%;
+	height: auto;
+	padding: 8px;
+	margin: 0;
+
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+}
+
+#option-contents #option-button-area .option-button {
+	width: 100px;
+	height: 40px;
+	padding: auto;
+	margin: 0 5px;
+}
+
+
+

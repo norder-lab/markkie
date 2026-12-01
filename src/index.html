@@ -3,36 +3,77 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<link rel="stylesheet" href="styles.css" />
+		<link rel="stylesheet" type="text/css" href="root-style.css" />
+		<link rel="stylesheet" type="text/css" href="layout.css" />
+		<link rel="stylesheet" type="text/css" href="light-nord-theme.css" id="theme-style" />
+		<link rel="stylesheet" type="text/css" href="document-style" />
 		<script type="module" src="/main.js" defer></script>
 		<title>Markdown Document</title>
 	</head>
 	<body>
+
 		<main>
 
-			<div id="opened-sidebar" style="display: none">
+			<!-- サイドバー -->
+			<div id="sidebar" style="display: none">
 
+				<!-- 目次タイトルを表示するエリア -->
 				<div id="toc-title-area">
+					<!-- タイトル"TOC" -->
 					<p id="toc-title">TOC</p>
-					<button type="button" id="close-button" />
+					<!-- サイドバーを閉じるボタン -->
+					<button type="button" id="close-sidebar-button" />
 				</div>
 
+				<!-- 目次を表示するエリア -->
 				<div id="toc-area"></div>
 
 			</div>
 
-			<div id="closed-sidebar">
-				<button type="button" id="open-button" />
-				<button type="button" id="option-button" />
+			<!-- ミニサイドバー -->
+			<div id="mini-sidebar" style="display: flex">
+				<!-- サイドバーを開くボタン -->
+				<button type="button" id="open-sidebar-button" />
+				<!-- オプションを開くボタン -->
+				<button type="button" id="option-open-button" />
 			</div>
 			
+			<!-- ドキュメントを表示するエリア -->
 			<div id="doc-area">
+				<!-- ドキュメントの内容 -->
 				<div id="doc-content"></div>
 			</div>
 
 		</main>
 
-		<div id="menu" style="display: none"></div>
+		<!-- オプションエリア(画面全体を覆う) -->
+		<div id="option-area" style="display: none">
+
+			<!-- 中央に表示するオプションウィンドウ -->
+			<div id="option-window">
+
+				<!-- オプションのサイドバー -->
+				<div id="option-sidebar">
+					<button type="button" class="option-side-item" id="general-option" />
+					<button type="button" class="option-side-item" id="exterior-option" />
+					<button type="button" class="option-side-item" id="pdf-option" />
+				</div>
+
+				<!-- オプションの内容 -->
+				<div id="option-contents">
+					<!-- オプションの具体的な項目 -->
+					<div id="option-items">
+						<!-- オプションの具体的な項目をココに書いていく -->
+					</div>
+					<!-- ボタンエリア -->
+					<div id="option-button-area">
+							<button type="button" class="option-button" id="option-close-button" >Close</button>
+							<button type="button" class="option-button" id="option-save-button" >Save</button>
+					</div>
+				</div>
+
+			</div>
+		</div>
 
 	</body>
 </html>
