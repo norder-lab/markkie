@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,10 +26,20 @@
 
         <title>Markkie</title>
     </head>
+
     <body>
 
         <!-- タイトルバーの部分 -->
-        <div></div>
+        <div id="title-bar" data-tauri-drag-region>
+            <img src="./assets/markkie-icon.png" id="title-icon">
+            <p id="title-text">markkie</p>
+            <button type="button" id="app-close-button">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="10.5" y="3" width="3" height="18" rx="1.5" transform="rotate(45 12 12)" />
+                  <rect x="10.5" y="3" width="3" height="18" rx="1.5" transform="rotate(-45 12 12)" />
+                </svg>
+            </button>
+        </div>
 
         <main>
 
@@ -40,7 +51,7 @@
                     <!-- icon -->
                     <img src="./assets/markkie-icon.png" id="markkie-icon">
                     <!-- タイトル"TOC" -->
-                    <p id="toc-title">Markkie</p>
+                    <p id="toc-title">markkie</p>
                     <!-- サイドバーを閉じるボタン -->
                     <button type="button" id="close-sidebar-button" />
                 </div>

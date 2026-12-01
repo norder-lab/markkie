@@ -11,8 +11,9 @@
 		"windows": [
 			{
 				"title": "Markkie",
+                "decorations": false,
 				"width": 850,
-				"minWidth": 800,
+				"minWidth": 850,
 				"height": 1000,
 				"minHeight": 500,
 				"x": 0,

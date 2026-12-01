@@ -4,10 +4,17 @@ body {
 	color: var(--NORD6);
 }
 
+/* タイトルバー */
+#title-bar { border-color: var(--NORD1); }
+#title-bar #title-text {color: var(--NORD6); }
+
+#title-bar #app-close-button { color: var(--NORD6); }
+#title-bar #app-close-button:hover { background-color: var(--NORD1); }
+#title-bar #app-close-button:active { background-color: var(--NORD11); }
+
 /* 開いた状態のサイドバー */
 #sidebar {
 	background-color: var(--NORD1);
-	border-right-color:var(--NORD2);
 }
 
 /* サイドバー閉じるボタン */
