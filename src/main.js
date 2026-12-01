@@ -67,19 +67,16 @@ window.addEventListener("resize", update_window_layout);
 
 constructor();
 async function constructor() {
-
-	// データをロード
+	// 設定データをロード
 	await load_data();
 
-	// 読み込んだデータを反映
+	// 読み込んだ設定データを反映
 	reflect_data();
 
 	// ドキュメントを描画
 	await render_markdown();
 
-	// 目次を生成
 	toc_setup();
-
 }
 
 // ===== Function =====
@@ -118,6 +115,7 @@ async function save_option() {
 	is_front_cover =  document.getElementById("is-front-cover").checked;
 
 	reflect_data();
+	toc_setup();
 
 	//Rustにデータをアップロード
 	upload_data();
@@ -125,13 +123,10 @@ async function save_option() {
 
 // データを反映
 function reflect_data() {
-
 	document.getElementById("toc-level").value = toc_level;
 	document.getElementById("theme-color").checked = theme_color;
 	document.getElementById("is-page-num").checked = is_page_num;
 	document.getElementById("is-front-cover").checked = is_front_cover;
-
-	toc_setup();
 
 	if(theme_color) {
 		set_dark_nord_theme();
@@ -175,9 +170,9 @@ function toc_setup() {
 
 // ヘッダを検索する
 function search_headers() {
-	const contentElements = document.getElementById("doc-content").children;
+	const contentElements = document.getElementById("doc-content");
 	let headList = [];
-	for(const child of contentElements) {
+	for(const child of contentElements.children) {
 		for(let i=1; i<=toc_level; i++) {
 			if(child.nodeName == "H"+i) {
 				headList.push(child);
@@ -223,29 +218,6 @@ async function render_markdown() {
     const content = document.getElementById("doc-content");
 
     content.innerHTML = html;
-
-    // Mermaid
-    content.querySelectorAll('pre code.language-mermaid')
-        .forEach(code => {
-            const div = document.createElement('div');
-            div.className = 'mermaid';
-            div.textContent = code.textContent;
-            code.parentElement.replaceWith(div);
-        });
-
-    await mermaid.run({
-        nodes: content.querySelectorAll('.mermaid')
-    });
-
-    // MathJax
-    content.querySelectorAll('[data-math-style="display"]')
-        .forEach(el => {
-            el.textContent = `\\[${el.textContent}\\]`;
-        });
-    content.querySelectorAll('[data-math-style="inline"]')
-        .forEach(el => {
-            el.textContent = `\\(${el.textContent}\\)`;
-        });
 
     await MathJax.typesetPromise([content]);
 }
