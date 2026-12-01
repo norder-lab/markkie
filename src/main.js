@@ -1,18 +1,18 @@
 const { invoke } = window.__TAURI__.core;
 
-let greetInputEl;
-let greetMsgEl;
-
-async function greet() {
-  // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-  greetMsgEl.textContent = await invoke("greet", { name: greetInputEl.value });
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  greetInputEl = document.querySelector("#greet-input");
-  greetMsgEl = document.querySelector("#greet-msg");
-  document.querySelector("#greet-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    greet();
+fetch('./data/html-data.html')
+  .then(response => {
+    console.log('Status Code:', response.status); // ← ここが 404 とかになってないか？
+    console.log('Is OK?:', response.ok);
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    return response.text();
+  })
+  .then(html => {
+    console.log('読み込んだHTML:', html); // ← 中身が取れてるか確認
+		document.getElementById('doc-content').innerHTML = html;
+  })
+  .catch(error => {
+    console.error('Fetchエラー:', error);
   });
-});
