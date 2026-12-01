@@ -77,6 +77,7 @@ async function constructor() {
     // 設定データをロード
     await load_data();
 
+    // ローディング画面のカラースキーム対応のため
     if(theme_color) {
         set_theme_style("dark-nord-theme.css");
     } else {
