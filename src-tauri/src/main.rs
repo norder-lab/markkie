@@ -48,6 +48,20 @@ fn read_md_text(file: &mut File) -> Result<String, AppErr> {
 }
 
 // Markdown文字列からHTML文字列に変換する
+fn convert_from_md_to_html(md_text: &str) -> Result<String, AppErr> {
+    // GFM用のオプションを設定
+    let mut options = Options::default();
+    
+    // GFMで有効な拡張機能を一括（または個別に）有効化
+    options.extension.strikethrough = true;   // ~~打ち消し線~~
+    options.extension.tagfilter = true;       // <script> などの自動フィルター
+    options.extension.table = true;           // テーブル
+    options.extension.autolink = true;        // URLの自動リンク化
+    options.extension.tasklist = true;        // [ ] タスクリスト
+    options.extension.superscript = true;     // 上付き文字
 
-// HTML文字列からHTMLファイルに書き込みする
+    Ok(markdown_to_html(md_text, &options))
+}
+
+// HTML文字列からHTMLファイルに書き込みする(../../data/html_data)
 
