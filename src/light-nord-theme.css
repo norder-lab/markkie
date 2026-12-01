@@ -1,0 +1,188 @@
+/* ボディ*/
+body {
+	background-color: var(--WHITE);
+	color: var(--NORD0);
+}
+
+/* 開いた状態のサイドバー */
+#sidebar {
+	background-color: var(--NORD6);
+	border-right-color:var(--NORD4);
+}
+
+/* サイドバー閉じるボタン */
+#toc-title-area #close-sidebar-button {
+	background: url("./assets/light-nord-close-sidebar-icon.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+#toc-title-area #close-sidebar-button:hover { background-color: var(--NORD5); }
+#toc-title-area #close-sidebar-button:active { background-color: var(--NORD4); }
+
+/* 目次エリア */
+#toc-area a {
+	color: var(--NORD0);
+	background-color: transparent;
+}
+#toc-area a:hover {
+	color: var(--NORD0);
+	background-color: var(--NORD5);
+}
+#toc-area a:active {
+	color: var(--NORD0);
+	background-color: var(--NORD4);
+}
+#toc-area a:visited {
+	color: var(--NORD0);
+	background-color: transparent;
+}
+
+/* サイドバー開くボタン */
+#mini-sidebar #open-sidebar-button {
+	background: url("./assets/light-nord-open-sidebar-icon.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+#mini-sidebar #open-sidebar-button:hover { background-color: var(--NORD5); }
+#mini-sidebar #open-sidebar-button:active { background-color: var(--NORD4); }
+
+/* 設定ボタン */
+#mini-sidebar #option-open-button {
+	background: url("./assets/light-nord-option-icon.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+#mini-sidebar #option-open-button:hover { background-color: var(--NORD5); }
+#mini-sidebar #option-open-button:active { background-color: var(--NORD4); }
+
+/* ドキュメント */
+
+/* ヘッダー */
+#doc-content h1, h2, h3, h4, h5, h6 {
+	color: var(--NORD3);
+}
+
+/* コードスパン */
+#doc-content code {
+	background-color: var(--NORD6);
+}
+
+/* コードブロック */
+#doc-content pre {
+	background-color: var(--NORD6);
+}
+
+/* 引用ブロック */
+#doc-content blockquote {
+	color: var(--NORD3);
+
+	border-left-color: var(--NORD4);
+}
+
+/* テーブル */
+#doc-content table thead tr {
+	background-color: var(--NORD6);
+}
+
+#doc-content table tbody tr:nth-child(2n) {
+	background-color: var(--NORD6);
+}
+
+#doc-content table thead th {
+	border-color: var(--NORD4);
+}
+
+#doc-content table tbody td {
+	border-color: var(--NORD4);
+}
+
+/* 箇条書きリスト */
+#doc-content ul li::marker {
+	color: var(--NORD3);
+}
+
+/* 番号付きリスト */
+#doc-content ol li::marker {
+	color: var(--NORD3);
+}
+
+/* リンク */
+#doc-content a {
+	color: var(--NORD9);
+}
+#doc-content a:hover { color: var(--NORD8); }
+#doc-content a:active { color: var(--NORD10); }
+
+/* 水平線 */
+#doc-content hr {
+	color: var(--NORD0);
+}
+
+/* オプション */
+#option-area {
+	background-color: rgb(0 0 0 / 30%);
+}
+
+/* オプションウィンドウ */
+#option-window {
+	background-color: var(--WHITE);
+}
+
+/* オプションサイドバー */
+#option-sidebar {
+	border-right-color: var(--NORD4);
+}
+
+/* オプションサイドバー項目 */
+#option-sidebar .option-side-item {
+	background-color: transparent;
+	color: var(--NORD0);
+}
+#option-sidebar .option-side-item:hover { background-color: var(--NORD6); }
+#option-sidebar .option-side-item:active { background-color: var(--NORD5); }
+
+#option-contents #toc-level {
+	border-color: var(--NORD0);
+}
+
+#option-contents #theme-color {
+	/* Todo: checkboxタイプの画像を変更 */
+	accent-color: var(--NORD10);
+}
+
+#option-contents #is-page-num {
+	accent-color: var(--NORD10);
+}
+
+#option-contents #is-front-cover {
+	accent-color: var(--NORD10);
+}
+
+/* オプションのタイトル */
+#option-contents #option-items .option-type .option-title {
+	color: var(--NORD3);
+}
+
+/* Save/Closeボタン */
+#option-contents #option-button-area .option-button {
+	color: var(--NORD0);
+}
+
+/* Close ボタン */
+#option-close-button {
+	background-color: var(--NORD6);
+}
+#option-close-button:hover { background-color: var(--NORD5); }
+#option-close-button:active { background-color: var(--NORD4); }
+
+/* Save ボタン */
+#option-save-button {
+	background-color: var(--NORD9);
+}
+#option-save-button:hover { background-color: var(--NORD10); }
+#option-save-button:active { background-color: var(--NORD3); }
+
+

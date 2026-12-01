@@ -5,8 +5,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="stylesheet" type="text/css" href="root-style.css" />
 		<link rel="stylesheet" type="text/css" href="layout.css" />
+		<link rel="stylesheet" type="text/css" href="document-layout.css" />
 		<link rel="stylesheet" type="text/css" href="light-nord-theme.css" id="theme-style" />
-		<link rel="stylesheet" type="text/css" href="document-style" />
 		<script type="module" src="/main.js" defer></script>
 		<title>Markdown Document</title>
 	</head>
@@ -20,7 +20,7 @@
 				<!-- 目次タイトルを表示するエリア -->
 				<div id="toc-title-area">
 					<!-- タイトル"TOC" -->
-					<p id="toc-title">TOC</p>
+					<p id="toc-title">Document Toc</p>
 					<!-- サイドバーを閉じるボタン -->
 					<button type="button" id="close-sidebar-button" />
 				</div>
@@ -54,16 +54,40 @@
 
 				<!-- オプションのサイドバー -->
 				<div id="option-sidebar">
-					<button type="button" class="option-side-item" id="general-option" />
-					<button type="button" class="option-side-item" id="exterior-option" />
-					<button type="button" class="option-side-item" id="pdf-option" />
+					<button type="button" class="option-side-item" id="general-option-button">General</button>
+					<button type="button" class="option-side-item" id="exterior-option-button">Exterior</button>
+					<button type="button" class="option-side-item" id="pdf-option-button">PDF Printing</button>
 				</div>
 
 				<!-- オプションの内容 -->
 				<div id="option-contents">
 					<!-- オプションの具体的な項目 -->
 					<div id="option-items">
-						<!-- オプションの具体的な項目をココに書いていく -->
+						<div class="option-type" id="general-option">
+							<p class="option-title">General</p>
+							<div class="option-item">
+								<p class="option-description">Toc Level</p>
+								<input type="number" value="4" min="0" max="6" class="option-selecter" id="toc-level" />
+							</div>
+						</div>
+						<div class="option-type" id="exterior-option" style="display: none">
+							<p class="option-title">Exterior</p>
+							<div class="option-item">
+								<p class="option-description">Dark Theme Color</p>
+								<input type="checkbox" class="option-selecter" id="theme-color" />
+							</div>
+						</div>
+						<div class="option-type" id="pdf-option" style="display: none">
+							<p class="option-title">PDF Printing</p>
+							<div class="option-item">
+								<p class="option-description">Page Number</p>
+								<input type="checkbox" class="option-selecter" id="is-page-num" />
+							</div>
+							<div class="option-item">
+								<p class="option-description">Front Cover</p>
+								<input type="checkbox" class="option-selecter" id="is-front-cover" />
+							</div>
+						</div>
 					</div>
 					<!-- ボタンエリア -->
 					<div id="option-button-area">

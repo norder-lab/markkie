@@ -1,17 +1,8 @@
 const { invoke } = window.__TAURI__.core;
 
-// ===== Start Running =====
-
-// ドキュメントを描画
-const html = await window.__TAURI__.core.invoke("get_html_text");
-document.getElementById("doc-content").innerHTML = html;
-
-const headers = search_headers();		// ヘッダーを探索
-add_toc(headers);						// 目次を作成
-
 // ===== Variable =====
 
-// status
+// screen status
 let sidebar_opened = false;
 let option_opened = false;
 
@@ -19,18 +10,34 @@ let option_opened = false;
 const sidebar = document.getElementById("sidebar");
 const mini_sidebar = document.getElementById("mini-sidebar");
 
-// option
+// 設定エリア
 const option_area = document.getElementById("option-area");
 
-// button
+// 設定ページ
+const general_option = document.getElementById("general-option");
+const exterior_option = document.getElementById("exterior-option");
+const pdf_option = document.getElementById("pdf-option");
 
-// サイドバーを開く
-const open_sidebar_button = document.getElementById("open-sidebar-button");
-open_sidebar_button.addEventListener("click", open_sidebar);
+// 設定値
+let toc_level = document.getElementById("toc-level").value;
+let theme_color = document.getElementById("theme-color").checked; // trueはダークモードとする
+let is_page_num = document.getElementById("is-page-num").checked;
+let is_front_cover =  document.getElementById("is-front-cover").checked;
 
-// サイドバーを閉じる
-const close_sidebar_button = document.getElementById("close-sidebar-button");
-close_sidebar_button.addEventListener("click", close_sidebar);
+// ===== button variable =====
+
+//  一般設定ボタン
+const general_option_button = document.getElementById("general-option-button");
+general_option_button.addEventListener("click", change_option_page_to_general);
+
+// 外観設定ボタン
+const exterior_option_button = document.getElementById("exterior-option-button");
+exterior_option_button.addEventListener("click", change_option_page_to_exterior);
+
+// PDF印刷設定ボタン
+const pdf_option_button = document.getElementById("pdf-option-button");
+pdf_option_button.addEventListener("click", change_option_page_to_pdf);
+
 
 // オプションを開く
 const option_open_button = document.getElementById("option-open-button");
@@ -44,8 +51,36 @@ option_close_button.addEventListener("click", close_option);
 const option_save_button = document.getElementById("option-save-button");
 option_save_button.addEventListener("click", save_option);
 
+
+// サイドバーを開く
+const open_sidebar_button = document.getElementById("open-sidebar-button");
+open_sidebar_button.addEventListener("click", open_sidebar);
+
+// サイドバーを閉じる
+const close_sidebar_button = document.getElementById("close-sidebar-button");
+close_sidebar_button.addEventListener("click", close_sidebar);
+
 // サイズ変更の監視
 window.addEventListener("resize", update_window_layout);
+
+// ===== Start Run =====
+
+constructor();
+async function constructor() {
+
+	// データをロード
+	await load_data();
+
+	// 読み込んだデータを反映
+	reflect_data();
+
+	// ドキュメントを描画
+	await render_markdown();
+
+	// 目次を生成
+	toc_setup();
+
+}
 
 // ===== Function =====
 
@@ -76,7 +111,33 @@ function close_option() {
 }
 
 // オプション項目をセーブして反映
-function save_option() {
+async function save_option() {
+	toc_level = document.getElementById("toc-level").value;
+	theme_color = document.getElementById("theme-color").checked; // trueはダークモードとする
+	is_page_num = document.getElementById("is-page-num").checked;
+	is_front_cover =  document.getElementById("is-front-cover").checked;
+
+	reflect_data();
+
+	//Rustにデータをアップロード
+	upload_data();
+}
+
+// データを反映
+function reflect_data() {
+
+	document.getElementById("toc-level").value = toc_level;
+	document.getElementById("theme-color").checked = theme_color;
+	document.getElementById("is-page-num").checked = is_page_num;
+	document.getElementById("is-front-cover").checked = is_front_cover;
+
+	toc_setup();
+
+	if(theme_color) {
+		set_dark_nord_theme();
+	} else {
+		set_light_nord_theme();
+	}
 }
 
 // light-nordのテーマに設定
@@ -106,12 +167,18 @@ function update_window_layout() {
 	}
 }
 
+// Tocのセットアップをする
+function toc_setup() {
+	const headers = search_headers();		// ヘッダーを探索
+	add_toc(headers);						// 目次を作成
+}
+
 // ヘッダを検索する
 function search_headers() {
 	const contentElements = document.getElementById("doc-content").children;
 	let headList = [];
 	for(const child of contentElements) {
-		for(let i=1; i<=4; i++) {
+		for(let i=1; i<=toc_level; i++) {
 			if(child.nodeName == "H"+i) {
 				headList.push(child);
 			}
@@ -125,10 +192,55 @@ function add_toc(headList) {
 	const toc = document.getElementById("toc-area");
 	toc.innerHTML = "";
 	for(const token of headList) {
-		for(let i=1; i<=4; i++) {
+		for(let i=1; i<=toc_level; i++) {
 			if(token.nodeName == "H"+i) {
-				toc.innerHTML += "<a href=\"#" + token.id + "\"><p class=\"toc" + i + "\">" + token.textContent + "</p></a>";
+				toc.innerHTML += "<a class=\"toc" + i + "\" href=\"#" + token.id + "\">" + token.textContent + "</a>";
 			}
 		}
 	}
+}
+
+// 設定ページを切り替える
+function change_option_page_to_general() {
+	general_option.style.display = "flex";
+	exterior_option.style.display = "none";
+	pdf_option.style.display = "none";
+}
+function change_option_page_to_exterior() {
+	general_option.style.display = "none";
+	exterior_option.style.display = "flex";
+	pdf_option.style.display = "none";
+}
+function change_option_page_to_pdf() {
+	general_option.style.display = "none";
+	exterior_option.style.display = "none";
+	pdf_option.style.display = "flex";
+}
+
+// ドキュメントを描画
+async function render_markdown() {
+	const html = await window.__TAURI__.core.invoke("get_html_text");
+	document.getElementById("doc-content").innerHTML = html;
+}
+
+// データをロードする
+async function load_data() {
+	const option_value = await window.__TAURI__.core.invoke("get_option_value");
+
+	toc_level = option_value.toc_level;
+	theme_color = option_value.theme_color;
+	is_page_num = option_value.is_page_num;
+	is_front_cover = option_value.is_front_cover;
+}
+
+// データをアップロード
+function upload_data() {
+	window.__TAURI__.core.invoke("set_option_value", {
+		value: {
+			toc_level: toc_level,
+			theme_color: theme_color,
+			is_page_num: is_page_num,
+			is_front_cover: is_front_cover,
+		},
+	});
 }

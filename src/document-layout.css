@@ -1,0 +1,84 @@
+/* ヘッダー */
+#doc-content h1, h2, h3, h4, h5, h6 {
+}
+
+#doc-content h1 {
+}
+
+#doc-content h2 {
+}
+
+#doc-content h3 {
+}
+
+#doc-content h4 {
+}
+
+#doc-content h5 {
+}
+
+#doc-content h6 {
+}
+
+/* コードスパン */
+#doc-content code {
+	padding: 2px 0.3rem;
+	border-radius: 5px;
+}
+
+/* コードブロック */
+#doc-content pre {
+	padding: 1.2rem;
+	border-radius: 12px;
+}
+
+#doc-content pre code {
+	padding: 0;
+}
+
+/* 引用ブロック */
+#doc-content blockquote {
+	margin: 1rem 0;
+	padding: 0 0 0 1rem;
+
+	border-left: solid 5px #000000;
+}
+
+/* テーブル */
+#doc-content table {
+	margin: 1rem 0;
+	border-collapse: collapse;
+	border-spacing: 0;
+
+}
+
+#doc-content table thead tr {
+}
+
+#doc-content table tbody tr {
+}
+
+#doc-content table thead th {
+	padding: 0.2rem 0.8rem;
+
+	border: solid 1px #000000;
+}
+
+#doc-content table tbody td {
+	padding: 0.2rem 0.8rem;
+
+	border: solid 1px #000000;
+}
+
+/* 箇条書きリスト */
+#doc-content ul li::marker {
+}
+
+/* 番号付きリスト */
+#doc-content ol li::marker {
+}
+
+/* リンク */
+#doc-content a {
+	font-weight: BOLD;
+}
