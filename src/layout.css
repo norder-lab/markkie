@@ -77,6 +77,9 @@ main {
 	
 	display: flex;
 	flex-direction: column;
+
+	overflow-x: hidden;
+	overflow-y: scroll;
 }
 
 #toc-area a {
@@ -94,23 +97,23 @@ main {
 }
 
 #toc-area .toc2 {
-	padding-left: 0.8rem;
+	padding-left: 1.0rem;
 }
 
 #toc-area .toc3 {
-	padding-left: 1.6rem;
+	padding-left: 2.0rem;
 }
 
 #toc-area .toc4 {
-	padding-left: 2.4rem;
+	padding-left: 3.0rem;
 }
 
 #toc-area .toc5 {
-	padding-left: 3.2rem;
+	padding-left: 4.0rem;
 }
 
 #toc-area .toc6 {
-	padding-left: 4.0rem;
+	padding-left: 5.0rem;
 }
 
 /* 閉じた状態のサイドバー */
