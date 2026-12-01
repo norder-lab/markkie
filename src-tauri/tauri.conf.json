@@ -1,8 +1,8 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
-	"productName": "markdown_viewer",
+	"productName": "markkie",
 	"version": "0.1.0",
-	"identifier": "dev.norder.markdown-viewer",
+	"identifier": "dev.norder.markkie",
 	"build": {
 		"frontendDist": "../src"
 	},
@@ -10,7 +10,7 @@
 		"withGlobalTauri": true,
 		"windows": [
 			{
-				"title": "markdown_viewer",
+				"title": "Markkie",
 				"width": 850,
 				"minWidth": 800,
 				"height": 1000,
