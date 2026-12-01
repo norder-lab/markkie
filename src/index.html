@@ -8,6 +8,31 @@
 		<title>Markdown Document</title>
 	</head>
 	<body>
-		<div id="doc-content"></div>
+		<main>
+
+			<div id="opened-sidebar" style="display: none">
+
+				<div id="toc-title-area">
+					<p id="toc-title">TOC</p>
+					<button type="button" id="close-button" />
+				</div>
+
+				<div id="toc-area"></div>
+
+			</div>
+
+			<div id="closed-sidebar">
+				<button type="button" id="open-button" />
+				<button type="button" id="option-button" />
+			</div>
+			
+			<div id="doc-area">
+				<div id="doc-content"></div>
+			</div>
+
+		</main>
+
+		<div id="menu" style="display: none"></div>
+
 	</body>
 </html>
