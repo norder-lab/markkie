@@ -11,20 +11,18 @@
             window.mermaid = mermaid;
         </script>
 
+        <!-- css -->
         <link rel="stylesheet" type="text/css" href="root-style.css" />
         <link rel="stylesheet" type="text/css" href="layout.css" />
+        <link rel="stylesheet" type="text/css" href="disable-page-num.css" id="pdf-page-num" />
         <link rel="stylesheet" type="text/css" href="pdf-layout.css" />
         <link rel="stylesheet" type="text/css" href="document-layout.css" />
         <link rel="stylesheet" type="text/css" href="light-nord-theme.css" id="theme-style" />
         <script type="module" src="/main.js" defer></script>
 
-        <!-- Mermaid CDN -->
-        <script type="module"> import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/+esm' </script>
-
-        <!-- MathJax CDN -->
-        <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
-
-        <title>Markkie</title>
+        <!-- java script -->
+        <script type="module" src="./main.js" defer></script>
+        <script type="module" src="./app-close.js" defer></script>
     </head>
 
     <body>
@@ -97,6 +95,10 @@
                         <div class="option-type" id="general-option">
                             <p class="option-title">General</p>
                             <div class="option-item">
+                                <p class="option-description">Font Size</p>
+                                <input type="number" value="16" min="8" max="32" class="option-selecter" id="font-size" />
+                            </div>
+                            <div class="option-item">
                                 <p class="option-description">Toc Level</p>
                                 <input type="number" value="4" min="0" max="6" class="option-selecter" id="toc-level" />
                             </div>
@@ -115,8 +117,8 @@
                                 <input type="checkbox" class="option-selecter" id="is-page-num" />
                             </div>
                             <div class="option-item">
-                                <p class="option-description">Front Cover</p>
-                                <input type="checkbox" class="option-selecter" id="is-front-cover" />
+                                <p class="option-description">Enable Page Break For <b>&ltdiv page-break&gt&lt/div&gt</b></p>
+                                <input type="checkbox" class="option-selecter" id="is-use-page-break" />
                             </div>
                         </div>
                     </div>

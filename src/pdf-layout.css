@@ -113,4 +113,15 @@
     img {
         break-inside: avoid;
     }
+
+    /* is-use-page-breakが有効で page-break 属性がついた要素で改ページ */
+    #doc-content[is-use-page-break="true"] div[page-break] {
+        break-before: page !important;
+        page-break-before: always !important;
+
+        height: 1px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
 }

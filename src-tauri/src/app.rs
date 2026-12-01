@@ -78,6 +78,7 @@ impl App {
         options.extension.tasklist = true;        // [ ] タスクリスト
         options.extension.math_dollars = true;    // MathJaxを有効化
         options.extension.header_id_prefix = Some(String::from("")); // ヘッダーにidを付ける
+        options.render.r#unsafe = true;           // 生のHTML出力を許可
 
         let html_text: String = markdown_to_html(md_text, &options);
 

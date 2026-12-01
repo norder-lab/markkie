@@ -205,20 +205,24 @@ body {
 #option-sidebar .option-side-item:hover { background-color: var(--NORD2); }
 #option-sidebar .option-side-item:active { background-color: var(--NORD1); }
 
+#option-contents #font-size {
+	border-color: var(--NORD6);
+}
+
 #option-contents #toc-level {
 	border-color: var(--NORD6);
 }
 
 #option-contents #theme-color {
-	accent-color: var(--NORD4);
+	accent-color: var(--NORD9);
 }
 
 #option-contents #is-page-num {
-	accent-color: var(--NORD4);
+	accent-color: var(--NORD9);
 }
 
-#option-contents #is-front-cover {
-	accent-color: var(--NORD4);
+#option-contents #is-use-page-break {
+	accent-color: var(--NORD9);
 }
 
 #option-contents #option-items {

@@ -5,7 +5,9 @@ pub struct AppOption {
     pub toc_level: String,
     pub theme_color: bool,
     pub is_page_num: bool,
-    pub is_front_cover: bool,
+    pub is_use_page_break: bool,
+    pub scroll_amount: f64,
+    pub sidebar_opened: bool,
 }
 
 impl AppOption {
@@ -13,8 +15,10 @@ impl AppOption {
         Self {
             toc_level: String::from("4"),
             theme_color: false,
-            is_page_num: false,
-            is_front_cover: false,
+            is_page_num: true,
+            is_use_page_break: true,
+            scroll_amount: 0.0,
+            sidebar_opened: false,
         }
     }
 }
