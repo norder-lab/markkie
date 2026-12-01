@@ -1,297 +1,302 @@
 /* ボディ*/
 body {
-	width: 100vw;
-	height: 100vh;
-	padding: 0;
-	margin: 0;
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
 }
 
 /* メイン */
 main {
-	width: 100%;
-	height: 100%;
-	padding: 0;
-	margin: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 
-	display: flex;
-	flex-direction: row;
+    display: flex;
+    flex-direction: row;
 }
 
 /* 開いた状態のサイドバー */
 #sidebar {
-	width: 400px;
-	height: 100%;
-	padding: 0;
-	margin: 0;
+    width: 400px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 
-	display: flex;
-	flex-direction: column;
+    display: flex;
+    flex-direction: column;
 
-	border-right: solid 1px #000000;
+    border-right: solid 1px #000000;
 }
 
 /* 目次タイトルエリア */
 #toc-title-area {
-	width: 100%;
-	padding: 0;
-	margin: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
 
-	display: flex;
-	flex-direction: row;
+    display: flex;
+    flex-direction: row;
 }
 
 /* 目次タイトル */
 #toc-title-area #toc-title {
-	width: 100%;
-	padding: 0 0 0 5px;
-	margin: auto 0;
+    width: 100%;
+    padding: 0 0 0 5px;
+    margin: auto 0;
 
-	font-size: 1.5rem;
-	font-weight: BOLD;
+    font-size: 1.5rem;
+    font-weight: BOLD;
 
-	letter-spacing: 0.1rem;
+    letter-spacing: 0.1rem;
 }
 
 /* サイドバー閉じるボタン */
 #toc-title-area #close-sidebar-button {
-	width: 50px;
-	height: 50px;
-	aspect-ratio: 1;
-	padding: 0;
-	margin: 10px;
+    width: 50px;
+    height: 50px;
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 10px;
 
-	border: none;
-	border-radius: 5px;
+    border: none;
+    border-radius: 5px;
 }
 
 /* 目次エリア */
 #toc-area {
-	width: 100%;
-	height: 100%;
-	padding: 0;
-	margin: 0;
-	
-	display: flex;
-	flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 
-	overflow-x: hidden;
-	overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+
+    overflow-x: hidden;
+    overflow-y: scroll;
 }
 
 #toc-area a {
-	min-height: 1rem;
-	padding: 5px 3px;
-	margin: 2px 8px;
+    padding: 5px 3px;
+    margin: 0px 8px;
 
-	border-radius: 8px;
+    display: flex;
+    align-items: center;
+    
+    border-radius: 8px;
 
-	text-decoration: none;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    font-size: 0.9rem;
 }
 
 #toc-area .toc1 {
-	padding-left: 0;
+    padding-left: 0;
 }
 
 #toc-area .toc2 {
-	padding-left: 1.0rem;
+    padding-left: 1.0rem;
 }
 
 #toc-area .toc3 {
-	padding-left: 2.0rem;
+    padding-left: 2.0rem;
 }
 
 #toc-area .toc4 {
-	padding-left: 3.0rem;
+    padding-left: 3.0rem;
 }
 
 #toc-area .toc5 {
-	padding-left: 4.0rem;
+    padding-left: 4.0rem;
 }
 
 #toc-area .toc6 {
-	padding-left: 5.0rem;
+    padding-left: 5.0rem;
 }
 
 /* 閉じた状態のサイドバー */
 #mini-sidebar {
-	width: 70px;
-	height: 100%;
-	padding: 0;
-	margin: 0;
+    width: 70px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 /* サイドバー開くボタン */
 #mini-sidebar #open-sidebar-button {
-	width: 50px;
-	height: 50px;
-	aspect-ratio: 1;
-	padding: 0;
-	margin: 10px;
+    width: 50px;
+    height: 50px;
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 10px;
 
-	border: none;
-	border-radius: 5px;
+    border: none;
+    border-radius: 5px;
 }
 
 /* 設定ボタン */
 #mini-sidebar #option-open-button {
-	width: 50px;
-	height: 50px;
-	aspect-ratio: 1;
-	padding: 0;
-	margin: 10px;
+    width: 50px;
+    height: 50px;
+    aspect-ratio: 1;
+    padding: 0;
+    margin: 10px;
 
-	border: none;
-	border-radius: 50%;
+    border: none;
+    border-radius: 50%;
 }
 
 /* ドキュメント */
 #doc-area {
-	width: 100%;
-	height: 100%;
-	padding: 0;
-	margin: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 
-	display: flex;
-	flex-direction: row;
-	justify-content: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
 
-	overflow-x: hidden;
-	overflow-y: scroll;
+    overflow-x: hidden;
+    overflow-y: scroll;
 }
 
 #doc-content {
-	width: 800px;
-	height: 100%;
-	padding: 0;
-	margin: 0;
+    width: 800px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 }
 
 /* オプション */
 #option-area {
-	width: 100%;
-	height: 100%;
-	padding: 0;
-	margin: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 
-	position: absolute;	
-	top: 0;
-	left: 0;
+    position: absolute;	
+    top: 0;
+    left: 0;
 }
 
 #option-window {
-	width: 70%;
-	height: 70%;
-	padding: 40px 0;
-	margin: auto;
+    width: 70%;
+    height: 70%;
+    padding: 40px 0;
+    margin: auto;
 
-	display: flex;
-	flex-direction: row;
+    display: flex;
+    flex-direction: row;
 
-	border-radius: 10px;
+    border-radius: 10px;
 }
 
 #option-sidebar {
-	width: 30%;
-	height: 100%;
-	padding: 0 40px;
-	margin: 0;
-	
-	display: flex;
-	flex-direction: column;
+    width: 30%;
+    height: 100%;
+    padding: 0 40px;
+    margin: 0;
 
-	border-right: solid 1px #000000;
+    display: flex;
+    flex-direction: column;
+
+    border-right: solid 1px #000000;
 }
 
 #option-sidebar .option-side-item {
-	width: 100%;
-	height: 40px;
-	padding: 0;
-	margin: 5px 0;
+    width: 100%;
+    height: 40px;
+    padding: 0;
+    margin: 5px 0;
 
-	border: none;
-	border-radius: 8px;
+    border: none;
+    border-radius: 8px;
 
-	font-size: 1.1rem;
+    font-size: 1.1rem;
 }
 
 #option-contents {
-	width: 70%;
-	height: 100%;
-	padding: 0 40px;
-	margin: 0;
+    width: 70%;
+    height: 100%;
+    padding: 0 40px;
+    margin: 0;
 }
 
 #option-contents #option-items {
-	width: 100%;
-	height: 95%;
-	padding: 0;
-	margin: 0;
+    width: 100%;
+    height: 95%;
+    padding: 0;
+    margin: 0;
 
-	overflow-x: hidden;
-	overflow-y: scroll;
+    overflow-x: hidden;
+    overflow-y: scroll;
 }
 
 #option-contents #option-items .option-type {
-	width: 80%;
-	height: 100%;
-	padding: 0;
-	margin: 0 auto;
+    width: 80%;
+    height: 100%;
+    padding: 0;
+    margin: 0 auto;
 
-	display: flex;
-	flex-direction: column;
+    display: flex;
+    flex-direction: column;
 }
 
 #option-contents #option-items .option-type .option-title {
-	width: 100%;
-	height: auto;
-	padding: 0;
-	margin: 20px 0;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 20px 0;
 
-	text-align: center;
+    text-align: center;
 
-	font-size: 2.5rem;
-	font-weight: BOLD;
+    font-size: 2.5rem;
+    font-weight: BOLD;
 }
 
 #option-contents #option-items .option-type .option-item {
-	width: 100%;
-	height: 50px;
-	padding: 0;
-	margin: 0;
+    width: 100%;
+    height: 50px;
+    padding: 0;
+    margin: 0;
 
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
 }
 
 .option-item .option-description {
-	width: auto;
-	height: auto;
-	padding: 0;
-	margin: auto 0;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: auto 0;
 
-	font-size: 1.1rem;
+    font-size: 1.1rem;
 }
 
 .option-item .option-selecter {
-	width: 30px;
-	height: 30px;
-	padding: 0;
-	margin: auto 0;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    margin: auto 0;
 }
 
 .option-item #toc-level {
-	width: 50px;
-	height: 30px;
+    width: 50px;
+    height: 30px;
 
-	border: solid 1px #000000;
-	border-radius: 5px;
-	
-	text-align: center;
+    border: solid 1px #000000;
+    border-radius: 5px;
+
+    text-align: center;
 }
 
 .option-item #theme-color {
@@ -307,26 +312,26 @@ main {
 }
 
 #option-contents #option-button-area {
-	width: 100%;
-	height: 5%;
-	padding: 0;
-	margin: 0;
+    width: 100%;
+    height: 5%;
+    padding: 0;
+    margin: 0;
 
-	display: flex;
-	flex-direction: row;
-	justify-content: flex-end;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
 }
 
 #option-contents #option-button-area .option-button {
-	width: 120px;
-	height: 40px;
-	padding: 0;
-	margin: auto 5px;
+    width: 120px;
+    height: 40px;
+    padding: 0;
+    margin: auto 5px;
 
-	border: none;
-	border-radius: 5px;
+    border: none;
+    border-radius: 5px;
 
-	font-size: 1.1rem;
+    font-size: 1.1rem;
 }
 
 
