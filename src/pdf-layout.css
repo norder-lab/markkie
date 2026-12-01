@@ -1,0 +1,5 @@
+@media print {
+    #sidebar { display: none; }
+    #mini-sidebar { display: none; }
+    #option-area { display: none; }
+}
