@@ -1,5 +1,116 @@
 @media print {
-    #sidebar { display: none; }
-    #mini-sidebar { display: none; }
-    #option-area { display: none; }
+    /* ==========================================================================
+    【印刷用スタイルシート (Print Stylesheet)】
+
+    ■ 設計理由:
+    1. 画面用UI（サイドバー等）を非表示にし、印刷対象コンテンツをA4全幅に最適化。
+    2. 改ページ位置の自動制御により、見出しや要素の途中切れ（見切り）を防ぐ。
+    3. インク消費削減と可読性向上のため、背景色・文字色を印刷向けに統一。
+
+    ■ `!important` を多用する理由:
+    通常画面用のCSS（テーマ切替、CSSフレームワーク、ライブラリ等）で指定されている
+    「高詳細度のセレクタ」や既存の「!important」を印刷時に完全に上書きし、
+    ブラウザや環境の違いによる表示崩れを100%防止するために全スタイルへ付与しています。
+    ========================================================================== */
+
+    /* 1. 用紙・マージン設定
+    - A4サイズ指定および印刷領域（上下15mm・左右12mm）の固定 */
+    @page {
+        size: A4;
+        margin: 15mm 12mm;
+    }
+
+    /* 2. カラー再現性＆テキスト色の強制上書き
+    - 全要素・全疑似要素の文字色を黒(#000000)に固定
+    - 背景色・背景画像の印刷設定を無効化させず正確に維持 */
+    *,
+        *::before,
+        *::after {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color: #000000 !important;
+        }
+
+        /* 3. レイアウトのリセット
+        - 画面固定（fixed/absolute）やスクロール（overflow）を解除
+        - 高さを自動化し、複数ページへの跨ぎを正常化 */
+    html,
+    body,
+    main,
+    #doc-area,
+    #doc-content {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background-color: #ffffff !important;
+        font-size: 9.5pt !important;
+    }
+
+    #doc-content {
+        max-width: 100% !important;
+    }
+
+    /* 4. 装飾・背景色・箇条書きの最適化
+    - 見出し下線やコードブロック等の背景色・マーカー色を印刷用に調整 */
+    #doc-content h2::after {
+        background-color: #000000 !important;
+    }
+
+    #doc-content code,
+    #doc-content pre,
+    #doc-content table thead tr {
+        background-color: #f0f0f0 !important;
+    }
+
+    #doc-content li::marker {
+        color: #000000 !important;
+    }
+
+
+    #doc-content .markdown-alert {
+        background-color: #f0f0f0 !important;
+        border-left-color: #808080 !important;
+    }
+
+    #doc-content blockquote {
+        border-left-color: #808080 !important;
+    }
+
+    #doc-content pre:has(.language-mermaid) {
+        background-color: transparent !important;
+    }
+    #doc-content .language-mermaid {
+        background-color: transparent !important;
+    }
+
+    /* 画面表示時に用意していた末尾の空白（無駄な白紙ページの生成防止）を消去 */
+    #doc-content::after {
+        content: none !important;
+    }
+
+    /* 5. 非印刷UI要素の非表示
+    - サイドバーや操作ボタンなど印刷不要な領域を完全に非表示 */
+    #sidebar,
+    #mini-sidebar,
+    #option-area {
+        display: none !important;
+    }
+
+    /* 6. 改ページ（ページ分割）制御
+    - break-after: avoid -> 見出し（h1~h6）の直後での改ページを防ぎ、見出しだけがページ最下部に残るのを防止
+    - break-inside: avoid -> コードブロックや表、画像がページの境目で分断されるのを防止 */
+    h1, h2, h3, h4, h5, h6 {
+        break-after: avoid;
+    }
+
+    pre,
+    blockquote,
+    table,
+    img {
+        break-inside: avoid;
+    }
 }

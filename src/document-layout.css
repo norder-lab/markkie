@@ -1,34 +1,72 @@
+#doc-content {
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+}
+
 /* ヘッダー */
 #doc-content h1, h2, h3, h4, h5, h6 {
 }
 
 #doc-content h1 {
+    margin: 0.3em 0 0.9em 0;
+
+    font-size: 2.2rem;
 }
 
 #doc-content h2 {
+    margin: 1.4em 0 0.9em 0;
+
+    position: relative;
+
+    font-size: 1.8rem;
+}
+
+#doc-content h2::after {
+    content: "";
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 3rem;
+    height: 4px;
+    border-radius: 2px;
 }
 
 #doc-content h3 {
+    margin: 1.4em 0 0.9em 0;
+
+    font-size: 1.4rem;
 }
 
 #doc-content h4 {
+    margin: 1.4em 0 0.9em 0;
+
+    font-size: 1.2rem;
 }
 
 #doc-content h5 {
+    margin: 1.4em 0 0.9em 0;
+
+    font-size: 1.0rem;
 }
 
 #doc-content h6 {
+    margin: 1.4em 0 0.9em 0;
+
+    font-size: 1.0rem;
 }
 
 /* コードスパン */
 #doc-content code {
-	padding: 2px 0.3rem;
+    margin: 0;
+	padding: 4px 8px;
 	border-radius: 5px;
 }
 
 /* コードブロック */
 #doc-content pre {
-	padding: 1.2rem;
+    margin: 1rem 0;
+	padding: 18px;
 	border-radius: 12px;
 }
 
@@ -38,11 +76,43 @@
 
 /* 引用ブロック */
 #doc-content blockquote {
-	margin: 1rem 0;
+	margin: 0 0 1.2rem 0;
 	padding: 0 0 0 1rem;
 
-	border-left: solid 5px #000000;
+	border-left: solid 5px;
 }
+
+/* アラート */
+#doc-content .markdown-alert {
+	margin: 0 0 1.2rem 0;
+	padding: 0.3rem 0 0.8rem 0;
+
+    border-radius: 5px;
+}
+
+#doc-content .markdown-alert-note,
+#doc-content .markdown-alert-tip,
+#doc-content .markdown-alert-important,
+#doc-content .markdown-alert-warning,
+#doc-content .markdown-alert-caution {
+	border-left: solid 5px;
+}
+
+#doc-content .markdown-alert p {
+    padding-left: 1rem;
+    margin: 0;
+}
+
+#doc-content .markdown-alert-title {
+    padding: 0.3em 0;
+    font-size: 1.1rem;
+}
+
+#doc-content .markdown-alert-note .markdown-alert-title::before { content: "🗒️"; }
+#doc-content .markdown-alert-tip .markdown-alert-title::before { content: "💡"; }
+#doc-content .markdown-alert-important .markdown-alert-title::before { content: "💬"; }
+#doc-content .markdown-alert-warning .markdown-alert-title::before { content: "⚠️"; }
+#doc-content .markdown-alert-caution .markdown-alert-title::before { content: "⚠️"; }
 
 /* テーブル */
 #doc-content table {
@@ -70,15 +140,41 @@
 	border: solid 1px #000000;
 }
 
-/* 箇条書きリスト */
-#doc-content ul li::marker {
+/* リスト */
+#doc-content ul, ol {
+    margin: 0;
+    padding: 0;
+    padding-left: 1.2rem;
+    list-style-position: outside;
 }
 
-/* 番号付きリスト */
-#doc-content ol li::marker {
+#doc-content > ul, #doc-content > ol {
+    margin: 0 0 1.0rem 0;
+}
+
+#doc-content li {
+    margin: 3px 0;
 }
 
 /* リンク */
 #doc-content a {
 	font-weight: BOLD;
+}
+
+#doc-content p {
+    margin: 0 0 1.2em 0;
+
+    font-size: 1.0rem;
+}
+
+/* MathJaxの大きさ調整 */
+#doc-content mjx-container {
+    font-size: 1.3rem;
+}
+
+
+/* 下にスペースをつけるため */
+#doc-content::after {
+  content: "\A\A\A\A\A";
+  white-space: pre;
 }

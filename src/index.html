@@ -1,112 +1,123 @@
 <!DOCTYPE html>
 <html lang="ja">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@4/es5/tex-mml-chtml.js"></script>
+        <script type="module">
+            import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/+esm'
+            mermaid.initialize({ startOnLoad: false });
+            window.mermaid = mermaid;
+        </script>
 
-		<link rel="stylesheet" type="text/css" href="root-style.css" />
-		<link rel="stylesheet" type="text/css" href="layout.css" />
-		<link rel="stylesheet" type="text/css" href="pdf-layout.css" />
-		<link rel="stylesheet" type="text/css" href="document-layout.css" />
-		<link rel="stylesheet" type="text/css" href="light-nord-theme.css" id="theme-style" />
-		<script type="module" src="/main.js" defer></script>
+        <link rel="stylesheet" type="text/css" href="root-style.css" />
+        <link rel="stylesheet" type="text/css" href="layout.css" />
+        <link rel="stylesheet" type="text/css" href="pdf-layout.css" />
+        <link rel="stylesheet" type="text/css" href="document-layout.css" />
+        <link rel="stylesheet" type="text/css" href="light-nord-theme.css" id="theme-style" />
+        <script type="module" src="/main.js" defer></script>
 
-		<!-- Mermaid CDN -->
-		<script type="module"> import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/+esm' </script>
+        <!-- Mermaid CDN -->
+        <script type="module"> import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/+esm' </script>
 
-		<!-- MathJax CDN -->
-		<script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+        <!-- MathJax CDN -->
+        <script async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
 
-		<title>Markdown Document</title>
-	</head>
-	<body>
+        <title>Markkie</title>
+    </head>
+    <body>
 
-		<main>
+        <!-- タイトルバーの部分 -->
+        <div></div>
 
-			<!-- サイドバー -->
-			<div id="sidebar" style="display: none">
+        <main>
 
-				<!-- 目次タイトルを表示するエリア -->
-				<div id="toc-title-area">
-					<!-- タイトル"TOC" -->
-					<p id="toc-title">Document Toc</p>
-					<!-- サイドバーを閉じるボタン -->
-					<button type="button" id="close-sidebar-button" />
-				</div>
+            <!-- サイドバー -->
+            <div id="sidebar" style="display: none">
 
-				<!-- 目次を表示するエリア -->
-				<div id="toc-area"></div>
+                <!-- 目次タイトルを表示するエリア -->
+                <div id="toc-title-area">
+                    <!-- icon -->
+                    <img src="./assets/markkie-icon.png" id="markkie-icon">
+                    <!-- タイトル"TOC" -->
+                    <p id="toc-title">Markkie</p>
+                    <!-- サイドバーを閉じるボタン -->
+                    <button type="button" id="close-sidebar-button" />
+                </div>
 
-			</div>
+                <!-- 目次を表示するエリア -->
+                <div id="toc-area"></div>
 
-			<!-- ミニサイドバー -->
-			<div id="mini-sidebar" style="display: flex">
-				<!-- サイドバーを開くボタン -->
-				<button type="button" id="open-sidebar-button" />
-				<!-- オプションを開くボタン -->
-				<button type="button" id="option-open-button" />
-			</div>
-			
-			<!-- ドキュメントを表示するエリア -->
-			<div id="doc-area">
-				<!-- ドキュメントの内容 -->
-				<div id="doc-content"></div>
-			</div>
+            </div>
 
-		</main>
+            <!-- ミニサイドバー -->
+            <div id="mini-sidebar" style="display: flex">
+                <!-- サイドバーを開くボタン -->
+                <button type="button" id="open-sidebar-button" />
+                    <!-- オプションを開くボタン -->
+                    <button type="button" id="option-open-button" />
+            </div>
 
-		<!-- オプションエリア(画面全体を覆う) -->
-		<div id="option-area" style="display: none">
+            <!-- ドキュメントを表示するエリア -->
+            <div id="doc-area">
+                <!-- ドキュメントの内容 -->
+                <div id="doc-content"></div>
+            </div>
 
-			<!-- 中央に表示するオプションウィンドウ -->
-			<div id="option-window">
+        </main>
 
-				<!-- オプションのサイドバー -->
-				<div id="option-sidebar">
-					<button type="button" class="option-side-item" id="general-option-button">General</button>
-					<button type="button" class="option-side-item" id="exterior-option-button">Exterior</button>
-					<button type="button" class="option-side-item" id="pdf-option-button">PDF Printing</button>
-				</div>
+        <!-- オプションエリア(画面全体を覆う) -->
+        <div id="option-area" style="display: none">
 
-				<!-- オプションの内容 -->
-				<div id="option-contents">
-					<!-- オプションの具体的な項目 -->
-					<div id="option-items">
-						<div class="option-type" id="general-option">
-							<p class="option-title">General</p>
-							<div class="option-item">
-								<p class="option-description">Toc Level</p>
-								<input type="number" value="4" min="0" max="6" class="option-selecter" id="toc-level" />
-							</div>
-						</div>
-						<div class="option-type" id="exterior-option" style="display: none">
-							<p class="option-title">Exterior</p>
-							<div class="option-item">
-								<p class="option-description">Dark Theme Color</p>
-								<input type="checkbox" class="option-selecter" id="theme-color" />
-							</div>
-						</div>
-						<div class="option-type" id="pdf-option" style="display: none">
-							<p class="option-title">PDF Printing</p>
-							<div class="option-item">
-								<p class="option-description">Page Number</p>
-								<input type="checkbox" class="option-selecter" id="is-page-num" />
-							</div>
-							<div class="option-item">
-								<p class="option-description">Front Cover</p>
-								<input type="checkbox" class="option-selecter" id="is-front-cover" />
-							</div>
-						</div>
-					</div>
-					<!-- ボタンエリア -->
-					<div id="option-button-area">
-							<button type="button" class="option-button" id="option-close-button" >Close</button>
-							<button type="button" class="option-button" id="option-save-button" >Save</button>
-					</div>
-				</div>
+            <!-- 中央に表示するオプションウィンドウ -->
+            <div id="option-window">
 
-			</div>
-		</div>
+                <!-- オプションのサイドバー -->
+                <div id="option-sidebar">
+                    <button type="button" class="option-side-item" id="general-option-button">General</button>
+                    <button type="button" class="option-side-item" id="exterior-option-button">Exterior</button>
+                    <button type="button" class="option-side-item" id="pdf-option-button">PDF Printing</button>
+                </div>
 
-	</body>
+                <!-- オプションの内容 -->
+                <div id="option-contents">
+                    <!-- オプションの具体的な項目 -->
+                    <div id="option-items">
+                        <div class="option-type" id="general-option">
+                            <p class="option-title">General</p>
+                            <div class="option-item">
+                                <p class="option-description">Toc Level</p>
+                                <input type="number" value="4" min="0" max="6" class="option-selecter" id="toc-level" />
+                            </div>
+                        </div>
+                        <div class="option-type" id="exterior-option" style="display: none">
+                            <p class="option-title">Exterior</p>
+                            <div class="option-item">
+                                <p class="option-description">Dark Theme Color</p>
+                                <input type="checkbox" class="option-selecter" id="theme-color" />
+                            </div>
+                        </div>
+                        <div class="option-type" id="pdf-option" style="display: none">
+                            <p class="option-title">PDF Printing</p>
+                            <div class="option-item">
+                                <p class="option-description">Page Number</p>
+                                <input type="checkbox" class="option-selecter" id="is-page-num" />
+                            </div>
+                            <div class="option-item">
+                                <p class="option-description">Front Cover</p>
+                                <input type="checkbox" class="option-selecter" id="is-front-cover" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ボタンエリア -->
+                    <div id="option-button-area">
+                        <button type="button" class="option-button" id="option-close-button" >Close</button>
+                        <button type="button" class="option-button" id="option-save-button" >Save</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </body>
 </html>

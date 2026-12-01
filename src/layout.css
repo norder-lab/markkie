@@ -4,6 +4,8 @@ body {
     height: 100vh;
     padding: 0;
     margin: 0;
+
+    overflow: hidden;
 }
 
 /* メイン */
@@ -46,10 +48,16 @@ main {
     padding: 0 0 0 5px;
     margin: auto 0;
 
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: BOLD;
 
     letter-spacing: 0.1rem;
+}
+
+#toc-title-area #markkie-icon {
+    width: 45px;
+    height: 45px;
+    margin: auto 5px;
 }
 
 /* サイドバー閉じるボタン */
@@ -169,7 +177,7 @@ main {
 }
 
 #doc-content {
-    width: 800px;
+    width: 850px;
     height: 100%;
     padding: 0;
     margin: 0;

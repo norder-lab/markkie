@@ -20,6 +20,8 @@ body {
 #toc-title-area #close-sidebar-button:hover { background-color: var(--NORD3); }
 #toc-title-area #close-sidebar-button:active { background-color: var(--NORD2); }
 
+#toc-title-area #toc-title { color: var(--NORD4); }
+
 /* 目次エリア */
 #toc-area {
     scrollbar-color: var(--NORD4) transparent;
@@ -69,7 +71,16 @@ body {
 
 /* ヘッダー */
 #doc-content h1, h2, h3, h4, h5, h6 {
-	color: var(--NORD4);
+	color: var(--NORD9);
+}
+
+#doc-content h2::after {
+    background-color: var(--NORD9);
+}
+
+/* テキスト */
+#doc-content p {
+    color: var(--NORD6);
 }
 
 /* コードスパン */
@@ -82,12 +93,52 @@ body {
 	background-color: var(--NORD1);
 }
 
+/* mermaidブロック */
+#doc-content pre:has(.language-mermaid) {
+    background-color: transparent;
+}
+#doc-content .language-mermaid {
+    background-color: transparent;
+}
+#doc-content pre:has(.language-mermaid),
+#doc-content pre:has(.language-mermaid) * {
+    color: var(--NORD0) !important;
+}
+
 /* 引用ブロック */
 #doc-content blockquote {
 	color: var(--NORD4);
 
 	border-left-color: var(--NORD6);
 }
+
+/* アラート */
+#doc-content .markdown-alert-note {
+    background-color: color-mix(in srgb, var(--NORD10) 15%, transparent);
+    border-left-color: var(--NORD10);
+}
+#doc-content .markdown-alert-tip {
+    background-color: color-mix(in srgb, var(--NORD14) 15%, transparent);
+    border-left-color: var(--NORD14);
+}
+#doc-content .markdown-alert-important {
+    background-color: color-mix(in srgb, var(--NORD15) 15%, transparent);
+    border-left-color: var(--NORD15);
+}
+#doc-content .markdown-alert-warning {
+    background-color: color-mix(in srgb, var(--NORD13) 15%, transparent);
+    border-left-color: var(--NORD13);
+}
+#doc-content .markdown-alert-caution {
+    background-color: color-mix(in srgb, var(--NORD11) 15%, transparent);
+    border-left-color: var(--NORD11);
+}
+
+#doc-content .markdown-alert-note .markdown-alert-title { color: var(--NORD10); }
+#doc-content .markdown-alert-tip .markdown-alert-title { color: var(--NORD14); }
+#doc-content .markdown-alert-important .markdown-alert-title { color: var(--NORD15); }
+#doc-content .markdown-alert-warning .markdown-alert-title { color: var(--NORD13); }
+#doc-content .markdown-alert-caution .markdown-alert-title { color: var(--NORD11); }
 
 /* テーブル */
 #doc-content table thead tr {
@@ -104,12 +155,12 @@ body {
 
 /* 箇条書きリスト */
 #doc-content ul li::marker {
-	color: var(--NORD4);
+	color: var(--NORD9);
 }
 
 /* 番号付きリスト */
 #doc-content ol li::marker {
-	color: var(--NORD4);
+	color: var(--NORD9);
 }
 
 /* リンク */

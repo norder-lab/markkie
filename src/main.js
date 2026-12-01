@@ -76,6 +76,11 @@ async function constructor() {
 	// ドキュメントを描画
 	await render_markdown();
 
+    // MathJaxを描画
+    await render_mathjax();
+
+    await render_mermaid();
+
 	toc_setup();
 }
 
@@ -218,8 +223,31 @@ async function render_markdown() {
     const content = document.getElementById("doc-content");
 
     content.innerHTML = html;
+}
 
-    await MathJax.typesetPromise([content]);
+async function render_mathjax() {
+
+    const content = document.getElementById("doc-content");
+
+    await MathJax.startup.promise;
+    content.querySelectorAll('[data-math-style]').forEach(el => {
+        const isDisplay = el.getAttribute('data-math-style') === 'display';
+        const mathNode = MathJax.tex2chtml(el.textContent, { display: isDisplay });
+        el.replaceWith(mathNode);
+    });
+    MathJax.startup.document.clear();
+    MathJax.startup.document.updateDocument();
+}
+
+async function render_mermaid() {
+    const content = document.getElementById("doc-content");
+
+    const mermaidNodes = content.querySelectorAll('code.language-mermaid');
+    if (mermaidNodes.length > 0 && window.mermaid) {
+        await window.mermaid.run({
+            nodes: mermaidNodes
+        });
+    }
 }
 
 // データをロードする
