@@ -6,11 +6,12 @@ use comrak::{markdown_to_html, Options};
 use std::path::PathBuf;
 use std::ffi::OsStr;
 use std::fs::File;
-use std::io::{BufReader, BufRead};
+use std::io::Read;
 
 enum AppErr {
     FileIsNotExists,
     FileIsNotMarkdown,
+    FileRead,
 }
 
 fn main() {
@@ -35,10 +36,16 @@ fn load_md_file(path_text :&str) -> Result<File, AppErr> {
 }
 
 // Markdownファイルから文字列を抽出する
-// fn read_md_text(file_path: PathBuf) -> Result<String, Box<dyn, Error>> {
-//     let file = File::open(filename).unwrap();
-//     let buf = BufReader::new(f);
-// }
+fn read_md_text(file: &mut File) -> Result<String, AppErr> {
+    let mut content = String::new();
+
+    match file.read_to_string(&mut content) {
+        Ok(_) => (),
+        Err(e) => return Err(AppErr::FileRead),
+    }
+
+    Ok(content)
+}
 
 // Markdown文字列からHTML文字列に変換する
 
