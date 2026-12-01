@@ -76,7 +76,7 @@ impl App {
         options.extension.table = true;           // テーブル
         options.extension.autolink = true;        // URLの自動リンク化
         options.extension.tasklist = true;        // [ ] タスクリスト
-        options.extension.superscript = true;     // 上付き文字
+        options.extension.math_dollars = true;    // MathJaxを有効化
         options.extension.header_id_prefix = Some(String::from("")); // ヘッダーにidを付ける
 
         let html_text: String = markdown_to_html(md_text, &options);

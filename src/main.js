@@ -220,7 +220,34 @@ function change_option_page_to_pdf() {
 // ドキュメントを描画
 async function render_markdown() {
 	const html = await window.__TAURI__.core.invoke("get_html_text");
-	document.getElementById("doc-content").innerHTML = html;
+    const content = document.getElementById("doc-content");
+
+    content.innerHTML = html;
+
+    // Mermaid
+    content.querySelectorAll('pre code.language-mermaid')
+        .forEach(code => {
+            const div = document.createElement('div');
+            div.className = 'mermaid';
+            div.textContent = code.textContent;
+            code.parentElement.replaceWith(div);
+        });
+
+    await mermaid.run({
+        nodes: content.querySelectorAll('.mermaid')
+    });
+
+    // MathJax
+    content.querySelectorAll('[data-math-style="display"]')
+        .forEach(el => {
+            el.textContent = `\\[${el.textContent}\\]`;
+        });
+    content.querySelectorAll('[data-math-style="inline"]')
+        .forEach(el => {
+            el.textContent = `\\(${el.textContent}\\)`;
+        });
+
+    await MathJax.typesetPromise([content]);
 }
 
 // データをロードする
