@@ -5,21 +5,24 @@ use std::env;
 use comrak::{markdown_to_html, Options};
 use std::path::PathBuf;
 use std::ffi::OsStr;
+use std::fs;
 use std::fs::File;
 use std::io::Read;
 
 enum AppErr {
     FileIsNotExists,
     FileIsNotMarkdown,
-    FileRead,
+    FileRead(std::io::Error),
+    FileWrite(std::io::Error),
 }
 
 fn main() {
     let args: Vec<String> = env::args().collect();
+
     markdown_viewer_lib::run();
 }
 
-// 文字列からMarkdownファイルを読み込む
+// 文字列パスからMarkdownファイルを読み込む
 fn load_md_file(path_text :&str) -> Result<File, AppErr> {
     let file_path: PathBuf = PathBuf::from(path_text);
 
@@ -41,7 +44,7 @@ fn read_md_text(file: &mut File) -> Result<String, AppErr> {
 
     match file.read_to_string(&mut content) {
         Ok(_) => (),
-        Err(e) => return Err(AppErr::FileRead),
+        Err(e) => return Err(AppErr::FileRead(e)),
     }
 
     Ok(content)
@@ -63,5 +66,29 @@ fn convert_from_md_to_html(md_text: &str) -> Result<String, AppErr> {
     Ok(markdown_to_html(md_text, &options))
 }
 
-// HTML文字列からHTMLファイルに書き込みする(../../data/html_data)
+// HTML文字列からHTMLファイルに書き込みする
+fn write_html_text(html_text: &str) -> Result<(), AppErr> {
+    const HTML_PATH_TEXT: &str = "../../data/html_data.html";
+
+    let file_path: PathBuf = PathBuf::from(HTML_PATH_TEXT);
+
+    if !file_path.is_file() { // ファイルが存在するか
+        return Err(AppErr::FileIsNotExists);
+    }
+
+    match fs::write(HTML_PATH_TEXT, html_text) {
+        Ok(_) => Ok(()),
+        Err(e) => Err(AppErr::FileWrite(e)),
+    }
+}
+
+
+
+
+
+
+
+
+
+
 
