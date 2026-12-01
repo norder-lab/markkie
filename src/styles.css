@@ -44,14 +44,22 @@ main {
 	height: 100%;
 	padding: 0;
 	margin: 0;
+
 	display: flex;
+	flex-direction: row;
 }
 
 /* 開いた状態のサイドバー */
 #opened-sidebar {
+	width: 400px;
 	height: 100%;
 	padding: 0;
 	margin: 0;
+
+	display: flex;
+	flex-direction: column;
+
+	background-color: var(--NORD6);
 
 }
 
@@ -61,19 +69,28 @@ main {
 	padding: 0;
 	margin: 0;
 
+	display: flex;
+	flex-direction: row;
+
 }
 
 /* 目次タイトル */
 #toc-title-area #toc-title {
+	width: 100%;
 	padding: 0;
-	margin: 0;
+	margin: auto 0;
+
+	text-align: center;
 
 }
 
 /* サイドバー閉じるボタン */
 #toc-title-area #close-button {
+	width: 50px;
+	height: 50px;
+	aspect-ratio: 1;
 	padding: 0;
-	margin: 0;
+	margin: auto 0;
 
 }
 
@@ -99,7 +116,8 @@ main {
 
 /* サイドバー開くボタン */
 #closed-sidebar #open-button {
-	width: 100%;
+	width: 50px;
+	height: 50px;
 	aspect-ratio: 1;
 	padding: 0;
 	margin: 0;
@@ -108,7 +126,8 @@ main {
 
 /* 設定ボタン */
 #closed-sidebar #option-button {
-	width: 100%;
+	width: 50px;
+	height: 50px;
 	aspect-ratio: 1;
 	padding: 0;
 	margin: 0;
@@ -145,4 +164,10 @@ main {
 	height: 100%;
 	padding: 0;
 	margin: 0;
+}
+
+/* 1200px以下ならサイドバー表示しない */
+@media(max-width: 1200px) {
+	#closed-sidebar { display: none; }
+	#opened-sidebar { display: none; }
 }

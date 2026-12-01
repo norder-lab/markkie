@@ -77,6 +77,7 @@ impl App {
         options.extension.autolink = true;        // URLの自動リンク化
         options.extension.tasklist = true;        // [ ] タスクリスト
         options.extension.superscript = true;     // 上付き文字
+        options.extension.header_id_prefix = Some(String::from("")); // ヘッダーにidを付ける
 
         let html_text: String = markdown_to_html(md_text, &options);
 

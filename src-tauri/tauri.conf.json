@@ -11,8 +11,8 @@
 		"windows": [
 			{
 				"title": "markdown_viewer",
-				"width": 850,
-				"minWidth": 850,
+				"width": 800,
+				"minWidth": 800,
 				"height": 1000
 			}
 		],
