@@ -60,14 +60,17 @@
 #doc-content code {
     margin: 0;
 	padding: 4px 8px;
-	border-radius: 5px;
+	border-radius: 3px;
 }
 
 /* コードブロック */
 #doc-content pre {
     margin: 1rem 0;
 	padding: 18px;
-	border-radius: 12px;
+	border-radius: 8px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
 }
 
 #doc-content pre code {
