@@ -77,21 +77,27 @@ async function constructor() {
     // 設定データをロード
     await load_data();
 
+    if(theme_color) {
+        set_theme_style("dark-nord-theme.css");
+    } else {
+        set_theme_style("light-nord-theme.css");
+    }
+
     // ドキュメントを描画
     await render_markdown();
 
     // MathJaxを描画
     await render_mathjax();
 
-    // 読み込んだ設定データを反映(scrollの反映の都合でMathJaxの後に適応)
-    reflect_data();
-
     // Mermaidを描画
     await render_mermaid();
 
+    // 読み込んだ設定データを反映
+    reflect_data();
+
     toc_setup();
 
-    update_window_layout();
+    document.getElementById("loading-screen").style.display = "none";
 }
 
 // ===== Function =====
@@ -138,9 +144,9 @@ async function save_option() {
 }
 
 // リロードしたとき, スクロール量を保存してアップロード
-function page_reload() {
+async function page_reload() {
     scroll_amount = document.getElementById("doc-area").scrollTop;
-    upload_data();
+    await upload_data();
 }
 
 // データを反映
@@ -180,6 +186,8 @@ function reflect_data() {
             docArea.scrollTop = Number(scroll_amount);
         });
     }
+
+    update_window_layout();
 
 }
 
@@ -262,29 +270,45 @@ async function render_markdown() {
 }
 
 async function render_mathjax() {
-
     const content = document.getElementById("doc-content");
 
     await MathJax.startup.promise;
-    content.querySelectorAll('[data-math-style]').forEach(el => {
+    
+    const elements = content.querySelectorAll('[data-math-style]');
+    for (const el of elements) {
         const isDisplay = el.getAttribute('data-math-style') === 'display';
-        const mathNode = MathJax.tex2chtml(el.textContent, { display: isDisplay });
+        const mathNode = await MathJax.tex2chtmlPromise(el.textContent, { display: isDisplay });
         el.replaceWith(mathNode);
-    });
+    }
+    
     MathJax.startup.document.clear();
     MathJax.startup.document.updateDocument();
 }
 
 async function render_mermaid() {
     const content = document.getElementById("doc-content");
-
     const mermaidNodes = content.querySelectorAll('code.language-mermaid');
-    if (mermaidNodes.length > 0 && window.mermaid) {
-        await window.mermaid.run({
-            nodes: mermaidNodes
-        });
+    
+    if (mermaidNodes.length === 0 || !window.mermaid) return;
+
+    for (const node of mermaidNodes) {
+        try {
+            await window.mermaid.run({
+                nodes: [node]
+            });
+        } catch (error) {
+            console.error("Mermaid render error:", error);
+            
+            // コケたノードだけエラー表示に差し替えて全体を止めない
+            const errorBlock = document.createElement("pre");
+            errorBlock.className = "mermaid-error";
+            errorBlock.style.cssText = "color: #ff5555; border: 1px dashed #ff5555; padding: 8px; font-size: 12px; white-space: pre-wrap;";
+            errorBlock.textContent = `Mermaid Syntax Error:\n${error.message || error}`;
+            node.replaceWith(errorBlock);
+        }
     }
 }
+
 
 // データをロードする
 async function load_data() {
@@ -300,8 +324,8 @@ async function load_data() {
 }
 
 // データをアップロード
-function upload_data() {
-    window.__TAURI__.core.invoke("set_option_value", {
+async function upload_data() {
+    await window.__TAURI__.core.invoke("set_option_value", {
         value: {
             toc_level: toc_level,
             font_size: font_size,
