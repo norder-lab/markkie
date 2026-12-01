@@ -2,7 +2,7 @@
 
 初回更新日: 2026/09/08(火)  
 最終更新日: 2026/09/08(火)  
-作成者: norder  
+作成者: norder
 
 `#Markdown` `#Viewer` `#Tauri` `#Rust` `#comrak`  
 `#markdown` `#viewer` `#tauri` `#rust` `#comrak`  
