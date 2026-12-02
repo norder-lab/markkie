@@ -10,7 +10,7 @@
 ## 1. 概要
 
 本プロジェクトでは, Markdownファイルを快適に閲覧するためのデスクトップアプリケーションを開発します.  
-現在使用しているMarkdownエディタや執筆環境を置き換えるのではなく, **Markdownを書く環境はそのままにして, 読むための環境だけを自分好みにすること**を目的とします.  
+現在使用しているMarkdownエディタや執筆環境を置き換えるのではなく, **Markdownを書く環境はそのままにして, 読むための環境だけを自分好みにすること** を目的とします.  
 Markdownの解析にはRust製のMarkdownパーサである `comrak` を使用し, GFM(GitHub Flavored Markdown)に対応します.  
 解析したMarkdownはHTMLへ変換し, Tauriによってデスクトップアプリケーションとして表示します. 表示部分にはWebViewを使用し, HTML/CSS/JavaScriptによってUIや表示上の機能を実装します.  
 また, Nord ThemeをベースとしたLight / Darkテーマ, 目次(TOC), Mermaid, MathJaxなどに対応します.  
