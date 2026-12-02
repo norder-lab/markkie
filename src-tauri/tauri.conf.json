@@ -12,9 +12,9 @@
 			{
 				"title": "Markkie",
                 "decorations": false,
-				"width": 850,
-				"minWidth": 850,
-				"height": 1000,
+				"width": 1200,
+				"minWidth": 1200,
+				"height": 900,
 				"minHeight": 500,
 				"x": 0,
 				"y": 0
